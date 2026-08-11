@@ -88,11 +88,6 @@ public class Input {
         lastPositionY = currentPositionY;
     }
 
-    public void setLastPositions(float lastPositionX, float lastPositionY) {
-        this.lastPositionX = lastPositionX;
-        this.lastPositionY = lastPositionY;
-    }
-
     public void update() {
         mouseDelta.setX(0);
         mouseDelta.setY(0);
