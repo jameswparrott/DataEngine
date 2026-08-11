@@ -1,12 +1,10 @@
 package Game;
 
-import Engine.IEngineLogic;
-import Engine.Input;
+import Engine.*;
 import Engine.Math.Quaternionf;
 import Engine.Math.Vector2f;
 import Engine.Math.Vector3f;
 import Engine.Rendering.*;
-import Engine.Window;
 
 import java.util.ArrayList;
 
@@ -139,23 +137,23 @@ public class Game implements IEngineLogic {
         float moveAmount = deltaTimeSeconds * 5.0f;
         float lookAmount = deltaTimeSeconds * 0.9f;
 
-        if (input.isKeyPressed(Input.Key.E)) {
+        if (input.isKeyPressed(Key.E)) {
             System.out.println("Input: " + input.getMouseDelta());
             System.out.println();
             System.out.println("Forward: " + forward);
             System.out.println("Upward: " + up);
             System.out.println("Right: " + right);
         }
-        if (input.isKeyHeld(Input.Key.W)) {
+        if (input.isKeyHeld(Key.W)) {
             moveVector.add(forward);
         }
-        if (input.isKeyHeld(Input.Key.S)) {
+        if (input.isKeyHeld(Key.S)) {
             moveVector.add(backward);
         }
-        if (input.isKeyHeld(Input.Key.A)) {
+        if (input.isKeyHeld(Key.A)) {
             moveVector.add(left);
         }
-        if (input.isKeyHeld(Input.Key.D)) {
+        if (input.isKeyHeld(Key.D)) {
             moveVector.add(right);
         }
         if (moveVector.lenSq() != 0 && moveVector.lenSq() != 1) {
@@ -169,13 +167,13 @@ public class Game implements IEngineLogic {
             updateRotation.initRotation(lookVector.getX(), Y_AXIS);
             newCameraRotation.mul(updateRotation);
         }
-        if (input.isButtonPressed(Input.Button.LEFT) && windowHasCursor) {
+        if (input.isButtonPressed(Button.LEFT) && windowHasCursor) {
             System.out.println("Pew");
         }
-        if (input.isButtonPressed(Input.Button.LEFT) && !windowHasCursor) {
+        if (input.isButtonPressed(Button.LEFT) && !windowHasCursor) {
             windowHasCursor = true;
         }
-        if (input.isKeyPressed(Input.Key.Q) && windowHasCursor) {
+        if (input.isKeyPressed(Key.Q) && windowHasCursor) {
             windowHasCursor = false;
         }
         moveVector.scale(moveAmount);

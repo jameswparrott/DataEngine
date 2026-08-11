@@ -8,44 +8,6 @@ import static org.lwjgl.glfw.GLFW.*;
 
 public class Input {
 
-    public enum Key {
-        ESCAPE(GLFW_KEY_ESCAPE),
-        SPACE(GLFW_KEY_SPACE),
-        W(GLFW_KEY_W),
-        A(GLFW_KEY_A),
-        S(GLFW_KEY_S),
-        D(GLFW_KEY_D),
-        Q(GLFW_KEY_Q),
-        E(GLFW_KEY_E),
-        O(GLFW_KEY_O);
-
-        private final int glfwKeyCode;
-
-        Key(int glfwKeyCode) {
-            this.glfwKeyCode = glfwKeyCode;
-        }
-
-        public int glfwKeyCode() {
-            return glfwKeyCode;
-        }
-    }
-
-    public enum Button {
-        LEFT(GLFW_MOUSE_BUTTON_1),
-        RIGHT(GLFW_MOUSE_BUTTON_2),
-        MIDDLE(GLFW_MOUSE_BUTTON_3);
-
-        private final int glfwButtonCode;
-
-        Button(int glfwButtonCode) {
-            this.glfwButtonCode = glfwButtonCode;
-        }
-
-        public int glfwButtonCode() {
-            return glfwButtonCode;
-        }
-    }
-
     private static final Key[] glfwKeys = new Key[GLFW_KEY_LAST + 1];
     private static final Button[] glfwButtons = new Button[GLFW_MOUSE_BUTTON_LAST + 1];
 

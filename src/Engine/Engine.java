@@ -46,7 +46,7 @@ public class Engine {
             iEngineLogic.update(window, scene, time.getDeltaFrameTimeSeconds());
             renderer.render(window, scene);
             window.update();
-            if (input.isKeyPressed(Input.Key.ESCAPE)) {
+            if (input.isKeyPressed(Key.ESCAPE)) {
                 stop();
                 window.setWindowShouldClose();
             }
