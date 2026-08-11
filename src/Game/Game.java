@@ -3,13 +3,12 @@ package Game;
 import Engine.IEngineLogic;
 import Engine.Input;
 import Engine.Math.Quaternionf;
+import Engine.Math.Vector2f;
 import Engine.Math.Vector3f;
 import Engine.Rendering.*;
 import Engine.Window;
 
 import java.util.ArrayList;
-
-import static org.lwjgl.glfw.GLFW.*;
 
 public class Game implements IEngineLogic {
 
@@ -19,10 +18,11 @@ public class Game implements IEngineLogic {
     Quaternionf rotation;
     Vector3f newCameraPosition;
     Quaternionf newCameraRotation;
+    boolean windowHasCursor = false;
     final static Vector3f Y_AXIS = new Vector3f(0, 1, 0);
     final static Vector3f XYZ_AXES = new Vector3f(0.5f, 1, 1.2f);
-    float angle = 0.0f;
-    float multiple;
+    Quaternionf updateRotation;
+    Quaternionf otherRotation;
 
     public Game() {
 
@@ -99,10 +99,11 @@ public class Game implements IEngineLogic {
 
         newCameraPosition = new Vector3f();
         newCameraRotation = new Quaternionf();
+        updateRotation = new Quaternionf();
+        otherRotation = new Quaternionf();
 
         XYZ_AXES.norm();
         scale = 1;
-        multiple = 0;
         position = new Vector3f(0.0f, 0.0f, -3.0f);
         rotation = new Quaternionf();
 
@@ -115,25 +116,36 @@ public class Game implements IEngineLogic {
 
     @Override
     public void input(Input input, Scene scene, float deltaTimeSeconds) {
-        Vector3f oldCameraPosition = scene.getCamera().getPosition();
-        Quaternionf oldCameraRotation = scene.getCamera().getRotation();
-        newCameraPosition.set(oldCameraPosition);
-        newCameraRotation.set(oldCameraRotation);
+        newCameraPosition.set(scene.getCamera().getPosition());
+        newCameraRotation.set(scene.getCamera().getRotation());
 
         Vector3f moveVector = new Vector3f();
+        Vector2f lookVector = new Vector2f();
+
         Vector3f forward = new Vector3f();
         Vector3f backward = new Vector3f();
         Vector3f right = new Vector3f();
         Vector3f left = new Vector3f();
+        Vector3f up = new Vector3f();
 
         scene.getCamera().getForward(forward);
+        forward.setY(0);
+        forward.norm();
         backward.set(forward).scale(-1.0f);
         scene.getCamera().getRight(right);
         left.set(right).scale(-1.0f);
+        scene.getCamera().getUpward(up);
 
         float moveAmount = deltaTimeSeconds * 5.0f;
-        float rotationAmount = 0;
+        float lookAmount = deltaTimeSeconds * 0.9f;
 
+        if (input.isKeyPressed(Input.Key.E)) {
+            System.out.println("Input: " + input.getMouseDelta());
+            System.out.println();
+            System.out.println("Forward: " + forward);
+            System.out.println("Upward: " + up);
+            System.out.println("Right: " + right);
+        }
         if (input.isKeyHeld(Input.Key.W)) {
             moveVector.add(forward);
         }
@@ -146,33 +158,39 @@ public class Game implements IEngineLogic {
         if (input.isKeyHeld(Input.Key.D)) {
             moveVector.add(right);
         }
-        if (input.isKeyHeld(Input.Key.Q)) {
-            rotationAmount += 1;
-        }
-        if (input.isKeyHeld(Input.Key.E)) {
-            rotationAmount -= 1;
-        }
-        if (input.isKeyHeld(Input.Key.O)) {
-            System.out.println("input delta: " + deltaTimeSeconds);
-        }
         if (moveVector.lenSq() != 0 && moveVector.lenSq() != 1) {
             moveVector.norm();
         }
+        if (input.getMouseDelta().lenSq() != 0 && windowHasCursor) {
+            lookVector.set(input.getMouseDelta());
+            lookVector.scale(lookAmount);
+            otherRotation.initRotation(lookVector.getY(), right);
+            newCameraRotation.mul(otherRotation);
+            updateRotation.initRotation(lookVector.getX(), Y_AXIS);
+            newCameraRotation.mul(updateRotation);
+        }
+        if (input.isButtonPressed(Input.Button.LEFT) && windowHasCursor) {
+            System.out.println("Pew");
+        }
+        if (input.isButtonPressed(Input.Button.LEFT) && !windowHasCursor) {
+            windowHasCursor = true;
+        }
+        if (input.isKeyPressed(Input.Key.Q) && windowHasCursor) {
+            windowHasCursor = false;
+        }
         moveVector.scale(moveAmount);
-        rotationAmount *= 4 * deltaTimeSeconds;
-        newCameraPosition.add(moveVector);
-        Quaternionf updateRotation = new Quaternionf();
-        updateRotation.initRotation(rotationAmount, Y_AXIS);
-        newCameraRotation.mul(updateRotation);
-        newCameraRotation.norm();
 
-        angle += deltaTimeSeconds;
-        multiple += deltaTimeSeconds;
-        rotation.initRotation(angle, Y_AXIS);
+        newCameraPosition.add(moveVector);
     }
 
     @Override
-    public void update(Scene scene, float deltaTimeSeconds) {
+    public void update(Window window, Scene scene, float deltaTimeSeconds) {
+        if (windowHasCursor && window.isCursorNormal()) {
+            window.disableCursor();
+        }
+        if (!windowHasCursor && !window.isCursorNormal()) {
+            window.normalCursor();
+        }
         entity.updateModel();
         Camera camera = scene.getCamera();
         camera.setRotation(newCameraRotation);

@@ -37,17 +37,19 @@ public class Engine {
 
     public void run() {
         time.frame();
+        window.normalCursor();
         while (isRunning && !window.windowShouldClose()) {
             time.frame();
             input.update();
             window.pollEvents();
-            if (input.isKeyHeld(Input.Key.ESCAPE)){
-                window.setWindowShouldClose();
-            }
             iEngineLogic.input(input, scene, time.getDeltaFrameTimeSeconds());
-            iEngineLogic.update(scene, time.getDeltaFrameTimeSeconds());
+            iEngineLogic.update(window, scene, time.getDeltaFrameTimeSeconds());
             renderer.render(window, scene);
             window.update();
+            if (input.isKeyPressed(Input.Key.ESCAPE)) {
+                stop();
+                window.setWindowShouldClose();
+            }
         }
         cleanup();
     }

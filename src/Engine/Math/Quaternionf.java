@@ -15,14 +15,15 @@ public class Quaternionf {
         this.z = z;
     }
 
-    public void initRotation(float angle, Vector3f axis) {
+    public Quaternionf initRotation(float angle, Vector3f axis) {
         float halfAngle = angle * 0.5f;
-        float invLength = 1.0f / axis.len();
+        //float invLength = 1.0f / axis.len();
         float sinHalfAngle = (float) Math.sin(halfAngle);
         this.w = (float) Math.cos(halfAngle);
-        this.x = axis.getX() * invLength * sinHalfAngle;
-        this.y = axis.getY() * invLength * sinHalfAngle;
-        this.z = axis.getZ() * invLength * sinHalfAngle;
+        this.x = axis.getX() * sinHalfAngle;
+        this.y = axis.getY() * sinHalfAngle;
+        this.z = axis.getZ() * sinHalfAngle;
+        return this;
     }
 
     public float len() {
@@ -62,7 +63,7 @@ public class Quaternionf {
 
     public Quaternionf mul(Quaternionf q) {
         float a, b, c, d;
-        a = w * q.w - (x * q.x + y * q.y + z * q.z);
+        a = w * q.w - x * q.x - y * q.y - z * q.z;
         b = w * q.x + x * q.w + y * q.z - z * q.y;
         c = w * q.y - x * q.z + y * q.w + z * q.x;
         d = w * q.z + x * q.y - y * q.x + z * q.w;

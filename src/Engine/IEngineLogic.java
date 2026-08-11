@@ -9,7 +9,7 @@ public interface IEngineLogic {
 
     void input(Input input, Scene scene, float deltaTimeSeconds);
 
-    void update(Scene scene, float deltaTimeSeconds);
+    void update(Window window, Scene scene, float deltaTimeSeconds);
 
     void cleanup();
 

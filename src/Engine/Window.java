@@ -1,11 +1,13 @@
 package Engine;
 
+import Engine.Math.Vector2f;
 import org.lwjgl.glfw.*;
 import org.lwjgl.system.MemoryUtil;
 
 import java.util.concurrent.Callable;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.glfw.GLFW.glfwSetInputMode;
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.system.MemoryUtil.NULL;
 import static org.lwjgl.glfw.Callbacks.glfwFreeCallbacks;
@@ -67,10 +69,10 @@ public class Window {
             input.keyEvent(key, action);
         });
         mouseButtonCallback = glfwSetMouseButtonCallback(windowHandle, (window, button, action, mods) -> {
-            input.mouseEvent(button, action);
+            input.buttonEvent(button, action);
         });
-        cursorPosCallback = glfwSetCursorPosCallback(windowHandle, (window, xpos, ypos) -> {
-            input.cursorEvent(xpos, ypos);
+        cursorPosCallback = glfwSetCursorPosCallback(windowHandle, (window, currentPositionX, currentPositionY) -> {
+            input.mouseEvent(currentPositionX, currentPositionY);
         });
 
         glfwMakeContextCurrent(windowHandle);
@@ -95,7 +97,7 @@ public class Window {
     }
 
     public void setWindowShouldClose() {
-            glfwSetWindowShouldClose(windowHandle, true);
+        glfwSetWindowShouldClose(windowHandle, true);
     }
 
     public void pollEvents() {
@@ -104,6 +106,34 @@ public class Window {
 
     public void update() {
         glfwSwapBuffers(windowHandle);
+    }
+
+    public void hideCursor() {
+        glfwSetInputMode(windowHandle, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
+    }
+
+    public void disableCursor() {
+        glfwSetInputMode(windowHandle, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+    }
+
+    public void normalCursor() {
+        glfwSetInputMode(windowHandle, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+    }
+
+    public boolean isCursorHidden() {
+        return glfwGetInputMode(windowHandle, GLFW_CURSOR) == GLFW_CURSOR_HIDDEN;
+    }
+
+    public boolean isCursorDisabled() {
+        return glfwGetInputMode(windowHandle, GLFW_CURSOR) == GLFW_CURSOR_DISABLED;
+    }
+
+    public boolean isCursorNormal() {
+        return glfwGetInputMode(windowHandle, GLFW_CURSOR) == GLFW_CURSOR_NORMAL;
+    }
+
+    public void setCursorPosition(float xPosition, float yPosition) {
+        glfwSetCursorPos(windowHandle, xPosition, yPosition);
     }
 
     public long getWindowHandle() {
