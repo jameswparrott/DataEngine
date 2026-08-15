@@ -102,7 +102,7 @@ public class Game implements IEngineLogic {
 
         XYZ_AXES.norm();
         scale = 1;
-        position = new Vector3f(0.0f, 0.0f, -3.0f);
+        position = new Vector3f(0.0f, 0.0f, -4.0f);
         rotation = new Quaternionf();
 
         entity = new Entity("cubeEntity", modelId);
@@ -134,15 +134,11 @@ public class Game implements IEngineLogic {
         left.set(right).scale(-1.0f);
         scene.getCamera().getUpward(up);
 
-        float moveAmount = deltaTimeSeconds * 5.0f;
-        float lookAmount = deltaTimeSeconds * 0.9f;
+        float moveAmount = deltaTimeSeconds * 2.0f;
+        float lookAmount = deltaTimeSeconds * 0.5f;
 
         if (input.isKeyPressed(Key.E)) {
-            System.out.println("Input: " + input.getMouseDelta());
-            System.out.println();
-            System.out.println("Forward: " + forward);
-            System.out.println("Upward: " + up);
-            System.out.println("Right: " + right);
+            System.out.println("Camera position: " + scene.getCamera().getPosition());
         }
         if (input.isKeyHeld(Key.W)) {
             moveVector.add(forward);
@@ -166,6 +162,7 @@ public class Game implements IEngineLogic {
             newCameraRotation.mul(otherRotation);
             updateRotation.initRotation(lookVector.getX(), Y_AXIS);
             newCameraRotation.mul(updateRotation);
+            newCameraRotation.norm();
         }
         if (input.isButtonPressed(Button.LEFT) && windowHasCursor) {
             System.out.println("Pew");

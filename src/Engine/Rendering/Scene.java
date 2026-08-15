@@ -8,7 +8,7 @@ import java.util.Map;
 public class Scene {
 
     private static final float FOV = (float) Math.toRadians(60.0f);
-    private static final float Z_NEAR = 0.005f;
+    private static final float Z_NEAR = 0.001f;
     private static final float Z_FAR = 1000.0f;
 
     private Matrix4f projection;
@@ -23,6 +23,7 @@ public class Scene {
         modelMap = new HashMap<>();
         camera = new Camera();
         projection = new Matrix4f();
+        //projection.initOrthographic(-width/2.0f, width/2.0f, -height/2.0f, height/2.0f, Z_NEAR, Z_FAR);
         projection.initPerspective(FOV, (float) width / height, Z_NEAR, Z_FAR);
     }
 

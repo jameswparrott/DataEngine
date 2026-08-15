@@ -1,31 +1,45 @@
 package Engine.Rendering;
 
+import Engine.Math.Vector4f;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class Material {
 
+    public static final Vector4f DEFAULT_COLOR = new Vector4f(0.0f, 0.0f, 0.0f, 1.0f);
+
     private List<Mesh> meshList;
     private String texturePath;
+    private Vector4f diffuseColor;
 
     public Material() {
         meshList = new ArrayList<>();
-    }
-
-    public void setTexturePath(String texturePath) {
-        this.texturePath = texturePath;
-    }
-
-    public String getTexturePath() {
-        return texturePath;
+        diffuseColor = DEFAULT_COLOR;
     }
 
     public void addMesh(Mesh mesh) {
         meshList.add(mesh);
     }
 
+    public void setTexturePath(String texturePath) {
+        this.texturePath = texturePath;
+    }
+
+    public void setDiffuseColor(Vector4f diffuseColor) {
+        this.diffuseColor = diffuseColor;
+    }
+
     public List<Mesh> getMeshList() {
         return meshList;
+    }
+
+    public String getTexturePath() {
+        return texturePath;
+    }
+
+    public Vector4f getDiffuseColor() {
+        return diffuseColor;
     }
 
     public void cleanup() {

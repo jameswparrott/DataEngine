@@ -1,6 +1,7 @@
 package Engine.Rendering;
 
 import Engine.Math.Matrix4f;
+import Engine.Math.Vector4f;
 import org.lwjgl.system.MemoryUtil;
 
 import java.nio.FloatBuffer;
@@ -14,11 +15,13 @@ public class UniformMap {
     private final int programId;
     private final Map<String, Integer> uniforms;
     private final FloatBuffer matrixBuffer;
+    private final FloatBuffer vectorBuffer;
 
     public UniformMap(int programId) {
         this.programId = programId;
         uniforms = new HashMap<>();
         matrixBuffer = MemoryUtil.memCallocFloat(Matrix4f.LENGTH);
+        vectorBuffer = MemoryUtil.memCallocFloat(Vector4f.LENGTH);
     }
 
     public void createUniform(String uniformName) {
@@ -42,6 +45,13 @@ public class UniformMap {
         matrix.put(matrixBuffer);
         matrixBuffer.flip();
         glUniformMatrix4fv(getUniformLocation(uniformName), false, matrixBuffer);
+    }
+
+    public void setUniform(String uniformName, Vector4f vector){
+        vectorBuffer.clear();
+        vector.put(vectorBuffer);
+        vectorBuffer.flip();
+        glUniform4fv(getUniformLocation(uniformName), vectorBuffer);
     }
 
     public void setUniform(String uniformName, int value) {

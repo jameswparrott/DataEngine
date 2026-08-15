@@ -4,6 +4,7 @@ import java.nio.FloatBuffer;
 
 public class Vector2f {
 
+    public static final int LENGTH = 2;
     private float x, y;
 
     public Vector2f() {

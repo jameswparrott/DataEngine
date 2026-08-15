@@ -4,6 +4,7 @@ import java.nio.FloatBuffer;
 
 public class Vector3f {
 
+    public static final int LENGTH = 3;
     private float x, y, z;
 
     public Vector3f() {

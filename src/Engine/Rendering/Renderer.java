@@ -35,6 +35,7 @@ public class Renderer {
         uniformMap.createUniform("view");
         uniformMap.createUniform("model");
         uniformMap.createUniform("texSampler");
+        uniformMap.createUniform("material.diffuse");
     }
 
     public void render(Window window, Scene scene) {
@@ -48,6 +49,7 @@ public class Renderer {
         for (Model model : models) {
             List<Entity> entityList = model.getEntityList();
             for (Material material : model.getMaterialList()) {
+                uniformMap.setUniform("material.diffuse", material.getDiffuseColor());
                 Texture texture = textureCache.getTexture(material.getTexturePath());
                 glActiveTexture(GL_TEXTURE0);
                 texture.bind();

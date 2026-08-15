@@ -47,11 +47,26 @@ public class Matrix4f {
     }
 
     public Matrix4f initPerspective(float fov, float aspectRatio, float near, float far) {
-        components[0] = 1 / (aspectRatio * (float) Math.tan(fov / 2));
-        components[5] = 1 / ((float) Math.tan(fov / 2));
+        components[0] = 1 / (aspectRatio * (float) Math.tan(fov / 2.0f));
+        components[5] = 1 / ((float) Math.tan(fov / 2.0f));
         components[10] = -(far + near) / (far - near);
         components[11] = -1.0f;
-        components[14] = -(2 * far * near) / (far - near);
+        components[14] = -(2.0f * far * near) / (far - near);
+        components[15] = 0.0f;
+        return this;
+    }
+
+    public Matrix4f initOrthographic(float left, float right, float bottom, float top, float near, float far){
+        float width = right - left;
+        float height = top - bottom;
+        float depth = far - near;
+        components[0] = 2.0f / width;
+        components[5] = 2.0f / height;
+        components[10] = - 2.0f / depth;
+        components[12] = -(right + left) / width;
+        components[13] = -(top + bottom) / height;
+        components[14] = -(far + near) / depth;
+        components[15] = 1;
         return this;
     }
 
