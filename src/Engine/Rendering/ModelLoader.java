@@ -60,7 +60,7 @@ public class ModelLoader {
             } else {
                 material = defaultMaterial;
             }
-            material.getMeshList().add(mesh);
+            material.addMesh(mesh);
         }
 
         if (!defaultMaterial.getMeshList().isEmpty()) {
@@ -81,7 +81,7 @@ public class ModelLoader {
             AIString aiTexturePath = AIString.calloc(stack);
             aiGetMaterialTexture(aiMaterial, aiTextureType_DIFFUSE, 0, aiTexturePath, (IntBuffer) null, null, null, null, null, null);
             String texturePath = aiTexturePath.dataString();
-            if (texturePath != null && !texturePath.isEmpty()) {
+            if (texturePath != null && !texturePath.isBlank()) {
                 material.setTexturePath(modelDir + File.separator + texturePath);
                 textureCache.createTexture(material.getTexturePath());
             }

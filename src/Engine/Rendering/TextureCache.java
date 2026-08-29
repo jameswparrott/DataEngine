@@ -18,14 +18,14 @@ public class TextureCache {
     }
 
     public Texture getTexture(String texturePath) {
-        Texture texture = null;
         if (texturePath != null) {
-            texture = textureMap.get(texturePath);
+            return textureMap.get(texturePath);
         }
-        if (texture == null) {
-            texture = textureMap.get(DEFAULT_TEXTURE);
-        }
-        return texture;
+        return textureMap.get(DEFAULT_TEXTURE);
+    }
+
+    public String asList() {
+        return textureMap.keySet().toString();
     }
 
     public void cleanup() {

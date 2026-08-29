@@ -17,7 +17,6 @@ public class Quaternionf {
 
     public Quaternionf initRotation(float angle, Vector3f axis) {
         float halfAngle = angle * 0.5f;
-        //float invLength = 1.0f / axis.len();
         float sinHalfAngle = (float) Math.sin(halfAngle);
         this.w = (float) Math.cos(halfAngle);
         this.x = axis.getX() * sinHalfAngle;

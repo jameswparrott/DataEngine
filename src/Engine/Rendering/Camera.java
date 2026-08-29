@@ -6,9 +6,9 @@ import Engine.Math.Vector3f;
 
 public class Camera {
 
-    private Vector3f position;
-    private Quaternionf rotation;
-    private Matrix4f view;
+    private final Vector3f position;
+    private final Quaternionf rotation;
+    private final Matrix4f view;
 
     public Camera() {
         this(new Vector3f());

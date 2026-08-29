@@ -8,6 +8,7 @@ public class Matrix4f {
      * Column major 4x4 matrix implementation
      */
 
+    private static final float EPSILON = 1e-6f;
     public static final int MOD = 3;
     public static final int SIZE = 4;
     public static final int LENGTH = 16;
@@ -56,13 +57,13 @@ public class Matrix4f {
         return this;
     }
 
-    public Matrix4f initOrthographic(float left, float right, float bottom, float top, float near, float far){
+    public Matrix4f initOrthographic(float left, float right, float bottom, float top, float near, float far) {
         float width = right - left;
         float height = top - bottom;
         float depth = far - near;
         components[0] = 2.0f / width;
         components[5] = 2.0f / height;
-        components[10] = - 2.0f / depth;
+        components[10] = -2.0f / depth;
         components[12] = -(right + left) / width;
         components[13] = -(top + bottom) / height;
         components[14] = -(far + near) / depth;
@@ -111,7 +112,7 @@ public class Matrix4f {
     }
 
     public Matrix4f rotate(Quaternionf rotation) {
-        assert rotation.lenSq() == 1;
+        assert Math.abs(rotation.lenSq() - 1.0f) < EPSILON;
         float xx = rotation.getX() * rotation.getX();
         float yy = rotation.getY() * rotation.getY();
         float zz = rotation.getZ() * rotation.getZ();
