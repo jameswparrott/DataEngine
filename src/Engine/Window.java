@@ -78,12 +78,7 @@ public class Window {
         glfwMakeContextCurrent(windowHandle);
         glfwSwapInterval(vsync ? 1 : 0);
         glfwShowWindow(windowHandle);
-
-        int[] arrWidth = new int[1];
-        int[] arrHeight = new int[1];
-        glfwGetFramebufferSize(windowHandle, arrWidth, arrHeight);
-        windowWidth = arrWidth[0];
-        windowHeight = arrHeight[0];
+        
     }
 
     protected void resized(int width, int height) {

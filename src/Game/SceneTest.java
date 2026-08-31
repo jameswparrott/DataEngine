@@ -47,21 +47,9 @@ public class SceneTest implements IEngineLogic {
         scene.addModel(model);
         entity = new Entity("e_TeaSet", model.getId());
         scene.addEntity(entity);
+        entity.setScale(0.1f);
+        entity.updateModel();
         System.out.println(scene.getTextureCache().asList());
-
-        List<Material> textureMaterialList = new ArrayList<>();
-        Material textureMaterial = new Material();
-        MeshData textureMeshData = new MeshData(new float[] {-1.0f, 1.0f, 0.0f, -1.0f, -1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, -1.0f, 0.0f}, new float[] {0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f}, new int[] {0, 1, 2, 2, 1, 3});
-        Mesh textureMesh = new Mesh(textureMeshData);
-        textureMaterial.addMesh(textureMesh);
-        textureMaterial.setTexturePath("rsc/models/tea_set_01_1k/textures/tea_set_01_diff_1k.jpg");
-        textureMaterialList.add(textureMaterial);
-        Model textureModel = new Model("m_texture", textureMaterialList);
-        scene.addModel(textureModel);
-        Entity textureEntity = new Entity("e_texture", "m_texture");
-        scene.addEntity(textureEntity);
-        textureEntity.setPosition(new Vector3f(0, 0, -3));
-        textureEntity.updateModel();
     }
 
     @Override

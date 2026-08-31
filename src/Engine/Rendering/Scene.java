@@ -23,7 +23,6 @@ public class Scene {
         modelMap = new HashMap<>();
         camera = new Camera();
         projection = new Matrix4f();
-        //projection.initOrthographic(-width/2.0f, width/2.0f, -height/2.0f, height/2.0f, Z_NEAR, Z_FAR);
         projection.initPerspective(FOV, (float) width / height, Z_NEAR, Z_FAR);
     }
 
