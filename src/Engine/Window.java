@@ -1,6 +1,5 @@
 package Engine;
 
-import Engine.Math.Vector2f;
 import org.lwjgl.glfw.*;
 import org.lwjgl.system.MemoryUtil;
 
@@ -17,7 +16,6 @@ public class Window {
     private final long windowHandle;
     private int windowHeight;
     private int windowWidth;
-    private final Input input;
     private final Callable<Void> resizeFunction;
     private final GLFWErrorCallback errorCallback;
     private final GLFWFramebufferSizeCallback framebufferSizeCallback;
@@ -27,7 +25,6 @@ public class Window {
 
     public Window(String title, boolean isProfileCompatible, boolean vsync, int width, int height, Input input, Callable<Void> resizeFunction) {
 
-        this.input = input;
         this.resizeFunction = resizeFunction;
 
         if (!glfwInit()) {
@@ -78,7 +75,7 @@ public class Window {
         glfwMakeContextCurrent(windowHandle);
         glfwSwapInterval(vsync ? 1 : 0);
         glfwShowWindow(windowHandle);
-        
+
     }
 
     protected void resized(int width, int height) {
@@ -150,6 +147,18 @@ public class Window {
     public void cleanup() {
         if (errorCallback != null) {
             errorCallback.free();
+        }
+        if (framebufferSizeCallback != null) {
+            framebufferSizeCallback.free();
+        }
+        if (keyCallback != null) {
+            keyCallback.free();
+        }
+        if (mouseButtonCallback != null) {
+            mouseButtonCallback.free();
+        }
+        if (cursorPosCallback != null) {
+            cursorPosCallback.free();
         }
         glfwFreeCallbacks(windowHandle);
         glfwDestroyWindow(windowHandle);
