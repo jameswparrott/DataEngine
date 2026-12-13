@@ -26,7 +26,11 @@ public class Vector3f {
     }
 
     public Vector3f norm() {
-        return scale(1 / len());
+        float length = this.len();
+        if (length == 0.0f) {
+            return this;
+        }
+        return scale(1 / length);
     }
 
     public Vector3f scale(float scaleFactor) {
@@ -47,7 +51,7 @@ public class Vector3f {
         return x * v.x + y * v.y + z * v.z;
     }
 
-    public Vector3f cross(Vector3f u, Vector3f v){
+    public Vector3f cross(Vector3f u, Vector3f v) {
         float a = u.y * v.z - v.y * u.z;
         float b = u.z * v.x - v.z * u.x;
         float c = u.x * v.y - v.x * u.y;

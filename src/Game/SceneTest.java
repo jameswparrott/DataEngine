@@ -24,7 +24,7 @@ public class SceneTest implements IEngineLogic {
 
     Vector3f forward, backward, left, right;
 
-    public SceneTest(){
+    public SceneTest() {
         newCameraPosition = new Vector3f();
         newCameraRotation = new Quaternionf();
         updateRotation = new Quaternionf();
@@ -81,7 +81,7 @@ public class SceneTest implements IEngineLogic {
         if (input.isKeyHeld(Key.SPACE)) {
             moveVector.add(Y_AXIS);
         }
-        if (input.isKeyHeld(Key.LSHIFT)){
+        if (input.isKeyHeld(Key.LSHIFT)) {
             moveVector.add(NEG_Y_AXIS);
         }
         if (moveVector.lenSq() != 0 && moveVector.lenSq() != 1) {

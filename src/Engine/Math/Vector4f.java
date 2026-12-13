@@ -27,7 +27,11 @@ public class Vector4f {
     }
 
     public Vector4f norm() {
-        return scale(1 / len());
+        float length = this.len();
+        if (length == 0.0f) {
+            return this;
+        }
+        return scale(1 / length);
     }
 
     public Vector4f scale(float scaleFactor) {

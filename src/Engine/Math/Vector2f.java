@@ -25,7 +25,11 @@ public class Vector2f {
     }
 
     public Vector2f norm() {
-        return scale(1 / len());
+        float length = this.len();
+        if (length == 0.0f) {
+            return this;
+        }
+        return scale(1 / length);
     }
 
     public Vector2f scale(float scaleFactor) {

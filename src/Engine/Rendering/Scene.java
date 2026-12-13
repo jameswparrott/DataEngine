@@ -23,7 +23,11 @@ public class Scene {
         modelMap = new HashMap<>();
         camera = new Camera();
         projection = new Matrix4f();
-        projection.initPerspective(FOV, (float) width / height, Z_NEAR, Z_FAR);
+        if (height == 0) {
+            projection.initPerspective(FOV, 1.0f, Z_NEAR, Z_FAR);
+        } else {
+            projection.initPerspective(FOV, (float) width / height, Z_NEAR, Z_FAR);
+        }
     }
 
     public void addEntity(Entity entity) {
@@ -44,6 +48,7 @@ public class Scene {
     }
 
     public void resize(int width, int height) {
+        if (height == 0.0f) return;
         projection.initPerspective(FOV, (float) width / height, Z_NEAR, Z_FAR);
     }
 
@@ -69,6 +74,7 @@ public class Scene {
 
     public void cleanup() {
         modelMap.values().forEach(Model::cleanup);
+        textureCache.cleanup();
     }
 
 }

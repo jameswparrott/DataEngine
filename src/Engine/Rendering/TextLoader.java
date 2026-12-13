@@ -9,6 +9,7 @@ import java.util.List;
 public class TextLoader {
 
     private TextLoader() {
+
     }
 
     public static Model loadModel(String modelId, String fontPath, String text, int rows, int cols, TextureCache textureCache) {
@@ -72,4 +73,5 @@ public class TextLoader {
 
         return new MeshData(positions, texCoords, indices);
     }
+
 }

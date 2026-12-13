@@ -47,7 +47,7 @@ public class UniformMap {
         glUniformMatrix4fv(getUniformLocation(uniformName), false, matrixBuffer);
     }
 
-    public void setUniform(String uniformName, Vector4f vector){
+    public void setUniform(String uniformName, Vector4f vector) {
         vectorBuffer.clear();
         vector.put(vectorBuffer);
         vectorBuffer.flip();
@@ -60,6 +60,7 @@ public class UniformMap {
 
     public void cleanup() {
         MemoryUtil.memFree(matrixBuffer);
+        MemoryUtil.memFree(vectorBuffer);
     }
 
 }

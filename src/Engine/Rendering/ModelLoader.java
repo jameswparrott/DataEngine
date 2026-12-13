@@ -32,41 +32,45 @@ public class ModelLoader {
         }
         String modelDir = file.getParent();
         AIScene aiScene = aiImportFile(modelPath, flags);
-        if (aiScene == null) {
-            throw new RuntimeException("Error loading model: " + modelPath);
-        }
-
-        int numMaterials = aiScene.mNumMaterials();
-        List<Material> materialList = new ArrayList<>();
-        for (int i = 0; i < numMaterials; i++) {
-            AIMaterial aiMaterial = AIMaterial.create(aiScene.mMaterials().get(i));
-            materialList.add(processMaterial(aiMaterial, modelDir, textureCache));
-        }
-
-        int numMeshes = aiScene.mNumMeshes();
-        PointerBuffer aiMeshes = aiScene.mMeshes();
-        if (aiMeshes == null) {
-            throw new RuntimeException("Error creating pointer buffer from model: " + modelPath);
-        }
-
-        Material defaultMaterial = new Material();
-        for (int i = 0; i < numMeshes; i++) {
-            AIMesh aiMesh = AIMesh.create(aiMeshes.get(i));
-            Mesh mesh = processMesh(aiMesh);
-            int materialIdx = aiMesh.mMaterialIndex();
-            Material material;
-            if (materialIdx >= 0 && materialIdx < materialList.size()) {
-                material = materialList.get(materialIdx);
-            } else {
-                material = defaultMaterial;
+        try {
+            if (aiScene == null) {
+                throw new RuntimeException("Error loading model: " + modelPath);
             }
-            material.addMesh(mesh);
-        }
 
-        if (!defaultMaterial.getMeshList().isEmpty()) {
-            materialList.add(defaultMaterial);
+            int numMaterials = aiScene.mNumMaterials();
+            List<Material> materialList = new ArrayList<>();
+            for (int i = 0; i < numMaterials; i++) {
+                AIMaterial aiMaterial = AIMaterial.create(aiScene.mMaterials().get(i));
+                materialList.add(processMaterial(aiMaterial, modelDir, textureCache));
+            }
+
+            int numMeshes = aiScene.mNumMeshes();
+            PointerBuffer aiMeshes = aiScene.mMeshes();
+            if (aiMeshes == null) {
+                throw new RuntimeException("Error creating pointer buffer from model: " + modelPath);
+            }
+
+            Material defaultMaterial = new Material();
+            for (int i = 0; i < numMeshes; i++) {
+                AIMesh aiMesh = AIMesh.create(aiMeshes.get(i));
+                Mesh mesh = processMesh(aiMesh);
+                int materialIdx = aiMesh.mMaterialIndex();
+                Material material;
+                if (materialIdx >= 0 && materialIdx < materialList.size()) {
+                    material = materialList.get(materialIdx);
+                } else {
+                    material = defaultMaterial;
+                }
+                material.addMesh(mesh);
+            }
+
+            if (!defaultMaterial.getMeshList().isEmpty()) {
+                materialList.add(defaultMaterial);
+            }
+            return new Model(modelId, materialList);
+        } finally {
+            aiReleaseImport(aiScene);
         }
-        return new Model(modelId, materialList);
     }
 
     private static Material processMaterial(AIMaterial aiMaterial, String modelDir, TextureCache textureCache) {
