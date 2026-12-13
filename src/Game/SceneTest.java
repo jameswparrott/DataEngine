@@ -6,9 +6,6 @@ import Engine.Math.Vector2f;
 import Engine.Math.Vector3f;
 import Engine.Rendering.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class SceneTest implements IEngineLogic {
 
     Model model;

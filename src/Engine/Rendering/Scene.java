@@ -47,6 +47,10 @@ public class Scene {
         projection.initPerspective(FOV, (float) width / height, Z_NEAR, Z_FAR);
     }
 
+    public void setCamera(Camera camera) {
+        this.camera = camera;
+    }
+
     public TextureCache getTextureCache() {
         return textureCache;
     }

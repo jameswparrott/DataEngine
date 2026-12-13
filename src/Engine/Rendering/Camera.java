@@ -20,6 +20,12 @@ public class Camera {
         this.view = new Matrix4f();
     }
 
+    public Camera(Vector3f position, Quaternionf rotation) {
+        this.position = position;
+        this.rotation = rotation;
+        this.view = new Matrix4f();
+    }
+
     public void setPosition(Vector3f position) {
         this.position.set(position);
     }
