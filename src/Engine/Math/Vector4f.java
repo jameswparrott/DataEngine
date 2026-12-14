@@ -26,6 +26,7 @@ public class Vector4f {
         return a * a + b * b + c * c + d * d;
     }
 
+
     public Vector4f norm() {
         float length = this.len();
         if (length == 0.0f) {
@@ -101,8 +102,14 @@ public class Vector4f {
         return d;
     }
 
+    public boolean approximatelyEquals(Vector4f other, float epsilon) {
+        if (!Float.isFinite(epsilon) || epsilon < 0.0f) epsilon = Matrix4f.EPSILON;
+        return other != null && Math.abs(a - other.a) <= epsilon && Math.abs(b - other.b) <= epsilon &&
+               Math.abs(c - other.c) <= epsilon && Math.abs(d - other.d) <= epsilon;
+    }
+
     public String toString() {
-        return "[" + a + ", " + b + ", " + c + +d + "]";
+        return "[" + a + ", " + b + ", " + c + ", " + d + "]";
     }
 
 }

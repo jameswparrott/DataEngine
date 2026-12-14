@@ -33,6 +33,7 @@ public class Quaternionf {
         return w * w + x * x + y * y + z * z;
     }
 
+
     public Quaternionf norm() {
         float length = this.len();
         if (length == 0.0f) {
@@ -103,6 +104,12 @@ public class Quaternionf {
 
     public float getW() {
         return w;
+    }
+
+    public boolean approximatelyEquals(Quaternionf other, float epsilon) {
+        if (!Float.isFinite(epsilon) || epsilon < 0.0f) epsilon = Matrix4f.EPSILON;
+        return other != null && Math.abs(w - other.w) <= epsilon && Math.abs(x - other.x) <= epsilon &&
+               Math.abs(y - other.y) <= epsilon && Math.abs(z - other.z) <= epsilon;
     }
 
     public String toString() {

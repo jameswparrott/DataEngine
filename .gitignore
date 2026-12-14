@@ -5,6 +5,7 @@
 
 ### Build  ###
 out/
+test/
 
 ### Resources ###
 rsc/textures/

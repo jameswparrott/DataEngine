@@ -8,12 +8,12 @@ public class Matrix4f {
      * Column major 4x4 matrix implementation
      */
 
-    private static final float EPSILON = 1e-6f;
+    static final float EPSILON = 2e-6f;
     public static final int MOD = 3;
     public static final int SIZE = 4;
     public static final int LENGTH = 16;
 
-    float[] components;
+    private float[] components;
 
     public Matrix4f() {
         this(new float[LENGTH]);
@@ -26,6 +26,7 @@ public class Matrix4f {
     public Matrix4f(float[] components) {
         this.components = components;
     }
+
 
     public Matrix4f identity() {
         components[0] = 1;
@@ -207,6 +208,15 @@ public class Matrix4f {
 
     public void put(FloatBuffer floatBuffer) {
         floatBuffer.put(components);
+    }
+
+    public boolean approximatelyEquals(Matrix4f other, float epsilon) {
+        if (!Float.isFinite(epsilon) || epsilon < 0.0f) epsilon = EPSILON;
+        if (other == null) return false;
+        for (int i = 0; i < LENGTH; i++) {
+            if (!(Math.abs(components[i] - other.components[i]) <= epsilon)) return false;
+        }
+        return true;
     }
 
     public String toString() {

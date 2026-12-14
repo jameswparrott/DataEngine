@@ -24,6 +24,7 @@ public class Vector2f {
         return x * x + y * y;
     }
 
+
     public Vector2f norm() {
         float length = this.len();
         if (length == 0.0f) {
@@ -73,6 +74,11 @@ public class Vector2f {
 
     public float getY() {
         return y;
+    }
+
+    public boolean approximatelyEquals(Vector2f other, float epsilon) {
+        if (!Float.isFinite(epsilon) || epsilon < 0.0f) epsilon = Matrix4f.EPSILON;
+        return other != null && Math.abs(x - other.x) <= epsilon && Math.abs(y - other.y) <= epsilon;
     }
 
     public String toString() {

@@ -25,6 +25,7 @@ public class Vector3f {
         return x * x + y * y + z * z;
     }
 
+
     public Vector3f norm() {
         float length = this.len();
         if (length == 0.0f) {
@@ -96,6 +97,12 @@ public class Vector3f {
 
     public float getZ() {
         return z;
+    }
+
+    public boolean approximatelyEquals(Vector3f other, float epsilon) {
+        if (!Float.isFinite(epsilon) || epsilon < 0.0f) epsilon = Matrix4f.EPSILON;
+        return other != null && Math.abs(x - other.x) <= epsilon &&
+               Math.abs(y - other.y) <= epsilon && Math.abs(z - other.z) <= epsilon;
     }
 
     public String toString() {
