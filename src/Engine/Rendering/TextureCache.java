@@ -16,6 +16,23 @@ public class TextureCache {
     }
 
     public Texture createTexture(String texturePath) {
+        validateTexturePath(texturePath);
+        return textureMap.computeIfAbsent(texturePath, Texture::new);
+    }
+
+    public Texture getTexture(String texturePath) {
+        String path = texturePath == null ? DEFAULT_TEXTURE : texturePath;
+        if (path.isBlank()) {
+            throw new IllegalArgumentException("Texture path must not be blank");
+        }
+        Texture texture = textureMap.get(path);
+        if (texture == null) {
+            throw new IllegalArgumentException("Texture has not been loaded into the cache: " + path);
+        }
+        return texture;
+    }
+
+    private static void validateTexturePath(String texturePath) {
         if (texturePath == null || texturePath.isBlank()) {
             throw new IllegalArgumentException("Texture path must not be null or blank");
         }
@@ -23,18 +40,6 @@ public class TextureCache {
         if (!Files.isRegularFile(path) || !Files.isReadable(path)) {
             throw new IllegalArgumentException("Texture file does not exist or is not readable: " + texturePath);
         }
-        return textureMap.computeIfAbsent(texturePath, Texture::new);
-    }
-
-    public Texture getTexture(String texturePath) {
-        if (texturePath != null) {
-            Texture texture = textureMap.get(texturePath);
-            if (texture == null) {
-                throw new IllegalArgumentException("Texture has not been loaded into the cache: " + texturePath);
-            }
-            return texture;
-        }
-        return textureMap.get(DEFAULT_TEXTURE);
     }
 
     public String asList() {
